@@ -1,26 +1,25 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { FruitProvider } from "./models/FruitModel";
 
-function App() {
+import HomePage from "./pages/HomePage";
+import FruitsPage from "./pages/FruitsPage";
+
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <FruitProvider>
+      <BrowserRouter>
+        {/* 简易导航菜单 */}
+        <nav style={{ padding: 12, background: "#eee" }}>
+          <Link to="/" style={{ marginRight: 10 }}>首页</Link>
+          <Link to="/fruits">水果管理</Link>
+        </nav>
+
+        {/* 路由配置 */}
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/fruits" element={<FruitsPage />} />
+        </Routes>
+      </BrowserRouter>
+    </FruitProvider>
   );
 }
-
-export default App;
